@@ -247,70 +247,109 @@ function showRange(){
 }
 window.screenFormats=n=>{formats=n;showRange()}
 let zoom=1,dx=0,dy=0
+function frameBounds(){
+ const ratio=v.videoWidth/v.videoHeight||16/9
+ const h=Math.min(innerHeight,innerWidth/ratio),w=h*ratio
+ const gapX=innerWidth-w*zoom,gapY=innerHeight-h*zoom
+ const clamp=(x,gap)=>Math.max(-Math.abs(gap)/2,Math.min(Math.abs(gap)/2,x))
+ const x=gapX>0?gapX*(opt.frameX/100-.5):clamp(dx,gapX)
+ const y=gapY>0?gapY*(opt.frameY/100-.5):clamp(dy,gapY)
+ return {h,x,y,gapX,gapY}
+}
 function updateBandOnly(){
- const h=Math.min(innerHeight,innerWidth*v.videoHeight/v.videoWidth)
- updateLowerBand(h,dy+Math.max(0,innerHeight-h*zoom)*(opt.frameY/100-.5))
+ const {h,y}=frameBounds()
+ updateLowerBand(h,y)
 }
 function transformFrame(){
- const h=Math.min(innerHeight,innerWidth*(v.videoHeight/v.videoWidth||9/16))
- const w=Math.min(innerWidth,innerHeight*(v.videoWidth/v.videoHeight||16/9))
- const x=dx+Math.max(0,innerWidth-w*zoom)*(opt.frameX/100-.5)
- const y=dy+Math.max(0,innerHeight-h*zoom)*(opt.frameY/100-.5)
+ const {h,x,y}=frameBounds()
  updateLowerBand(h,y)
  const css='translate3d('+x+'px,'+y+'px,0) scale('+zoom+')'
  for(const target of [v,$('still'),$('effects')])if(target)target.style.transform=css
  if(window.Harmony){
-  native.command('magnify',zoom);native.command('horizontal',x/innerWidth);native.command('vertical',dy/innerHeight)
+  native.command('magnify',zoom);native.command('horizontal',x/innerWidth);native.command('vertical',y/innerHeight)
  }
 }
 function resetFrame(){zoom=1;dx=dy=0;transformFrame()}
 function gestures(){
  const points=new Map()
- let pinch=null
- const pair=()=>{
-  const [a,b]=points.values()
-  return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}
+ let multi=false,mode=0,base,job=0,changed=false
+ function sample(){
+  const [a,b,c]=points.values()
+  return mode===2?{distance:Math.hypot(a.x-b.x,a.y-b.y)}:
+   {x:(a.x+b.x+c.x)/3,y:(a.y+b.y+c.y)/3}
+ }
+ function begin(n){
+  cancelAnimationFrame(job);job=0
+  mode=n
+  if(!n)return
+  const {x,y}=frameBounds()
+  base={...sample(),zoom,cx:x,cy:y}
+ }
+ function render(){
+  job=0
+  if(!mode||points.size!==mode)return
+  const p=sample()
+  if(mode===2){
+   if(base.distance<12){begin(2);return}
+   const raw=base.zoom*p.distance/base.distance
+   const next=raw>=.9-1e-10&&raw<=1.1+1e-10?1:Math.max(.25,Math.min(5,raw))
+   if(Math.abs(next-zoom)<.002)return
+   zoom=next
+  }else{
+   const {gapX,gapY}=frameBounds()
+   const bound=(value,gap)=>Math.max(-Math.abs(gap)/2,Math.min(Math.abs(gap)/2,value))
+   dx=bound(base.cx+p.x-base.x,gapX)
+   dy=bound(base.cy+p.y-base.y,gapY)
+   if(gapX>0)opt.frameX=Math.round(50+100*dx/gapX)
+   if(gapY>0)opt.frameY=Math.round(50+100*dy/gapY)
+  }
+  changed=true
+  transformFrame()
  }
  touch.addEventListener('pointerdown',e=>{
   points.set(e.pointerId,e);touch.setPointerCapture(e.pointerId)
-  if(points.size===2){
-   cancelGesture();clearTimeout(tap?.timer);tap=null
-   pinch={...pair(),zoom,dx,dy}
-  }
-  if(pinch)e.stopImmediatePropagation()
+  if(points.size<2)return
+  if(!multi){cancelGesture();multi=true}
+  e.stopImmediatePropagation()
+  begin(points.size===3&&opt.panEnabled?3:points.size===2&&opt.zoomEnabled?2:0)
  },true)
  touch.addEventListener('pointermove',e=>{
   if(!points.has(e.pointerId))return
   points.set(e.pointerId,e)
-  if(!pinch)return
+  if(!multi)return
   e.stopImmediatePropagation()
-  if(points.size!==2)return
-  const p=pair()
-  zoom=Math.min(5,Math.max(1,pinch.zoom*p.d/pinch.d))
-  const factor=zoom/pinch.zoom-1
-  const bound=(value,n)=>Math.max(-n,Math.min(n,value))
-  const height=opt.tablet?Math.min(innerHeight,innerWidth*v.videoHeight/v.videoWidth):innerHeight
-  dx=bound(pinch.dx+p.x-pinch.x-factor*(pinch.x-innerWidth/2-pinch.dx),innerWidth*(zoom-1)/2)
-  dy=bound(pinch.dy+p.y-pinch.y-factor*(pinch.y-height/2-pinch.dy),innerHeight*(zoom-1)/2)
-  transformFrame()
+  if(mode&&!job)job=requestAnimationFrame(render)
  },true)
- for(const name of ['pointerup','pointercancel'])touch.addEventListener(name,e=>{
-  points.delete(e.pointerId)
-  if(!pinch)return
+ for(const name of ['pointerup','pointercancel','lostpointercapture'])touch.addEventListener(name,e=>{
+  if(!points.has(e.pointerId))return
+  if(!multi){points.delete(e.pointerId);return}
   e.stopImmediatePropagation()
-  if(!points.size){pinch=null;if(zoom<1.025)resetFrame();hud(Math.round(zoom*100)+'%')}
+  if(job&&name==='pointerup'){cancelAnimationFrame(job);render()}
+  begin(0)
+  points.delete(e.pointerId)
+  if(!points.size){
+   multi=false
+   if(changed){changed=false;try{localStorage.setItem('settings',JSON.stringify(opt))}catch{notice('设置保存失败')};hud(Math.round(zoom*100)+'%')}
+  }
  },true)
 }
+
+
 function extraControls(){
- const group=el(sheet,'div');group.className='switchGrid'
- for(const [k,name] of [['skipOP','跳过片头'],['skipED','跳过片尾']])group.append(setting(k,name).parentElement)
+ expandSection('画面设置',host=>{
+  const section=host.parentElement
  const row=el(sheet,'div');row.className='placement'
  el(row,'h4','画面位置')
  const reset=el(row,'button','↺  重置缩放');reset.onclick=()=>{resetFrame();hud('原始比例')}
  setting('frameX','左右位置',0,100).id='frameX'
  setting('frameY','上下位置',0,100).id='frameY'
+ el(sheet,'p','双指捏合或张开可缩放画面，三指拖动可调整黑边，缩小后也能移动。').className='frameHint'
+ switchGrid(setting('zoomEnabled','双指缩放'),setting('panEnabled','三指拖动'))
+ rotationControl()
+ while(section.nextElementSibling)host.append(section.nextElementSibling)
+ })
  layoutVideo()
-
+ switchGrid(setting('skipOP','自动跳过片头'),setting('skipED','自动跳过片尾'))
 }
 async function scanRoots(){
  for(const root of [...roots])await scan(root)

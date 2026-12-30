@@ -42,8 +42,8 @@ def manifest():
   return node(258,pair+h(20,20,len(values),0,0,0)+a)+body+node(259,pair)
  intent=tag('intent-filter',{},tag('action',{'name':'android.intent.action.MAIN'})+tag('category',{'name':'android.intent.category.LAUNCHER'}))
  act=tag('activity',{'name':'local.isletvideo.Main','configChanges':0xda0,'exported':True},intent)
- app=tag('application',{'label':'映屿视频','icon':0x7f010000,'theme':0x01030007,'allowBackup':False,'hardwareAccelerated':True,'enableOnBackInvokedCallback':False},act)
- root=tag('manifest',{'package':'local.isletvideo','versionCode':31,'versionName':'2.19'},tag('uses-sdk',{'minSdkVersion':26,'targetSdkVersion':34})+tag('uses-permission',{'name':'android.permission.READ_EXTERNAL_STORAGE','maxSdkVersion':32})+tag('uses-permission',{'name':'android.permission.READ_MEDIA_VIDEO'})+tag('uses-permission',{'name':'android.permission.READ_MEDIA_VISUAL_USER_SELECTED'})+tag('uses-permission',{'name':'android.permission.WRITE_SETTINGS'})+tag('uses-permission',{'name':'android.permission.INTERNET'})+app)
+ app=tag('application',{'label':'黑边可调播放器','icon':0x7f010000,'theme':0x01030007,'allowBackup':False,'hardwareAccelerated':True,'enableOnBackInvokedCallback':False},act)
+ root=tag('manifest',{'package':'local.isletvideo','versionCode':34,'versionName':'2.22'},tag('uses-sdk',{'minSdkVersion':26,'targetSdkVersion':34})+tag('uses-permission',{'name':'android.permission.READ_EXTERNAL_STORAGE','maxSdkVersion':32})+tag('uses-permission',{'name':'android.permission.READ_MEDIA_VIDEO'})+tag('uses-permission',{'name':'android.permission.READ_MEDIA_VISUAL_USER_SELECTED'})+tag('uses-permission',{'name':'android.permission.WRITE_SETTINGS'})+tag('uses-permission',{'name':'android.permission.INTERNET'})+app)
  data=b'';off=[]
  for t in s:off.append(len(data));data+=h(len(t))+t.encode('utf-16le')+h(0)
  pool=chunk(1,u(len(s),0,0,28+4*len(s),0)+u(*off)+pad(data),28)
@@ -334,6 +334,6 @@ if __name__=='__main__':
   z.writestr('classes.dex',dex())
   z.write(out/'classes.dex','classes2.dex')
   for p in Path('assets').glob('*'):z.write(p,p.as_posix())
- Path('映屿视频.apk').write_bytes(sign(buf.getvalue()))
+ Path('黑边可调播放器.apk').write_bytes(sign(buf.getvalue()))
 
 

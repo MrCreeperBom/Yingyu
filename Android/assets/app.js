@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id),v=$('film'),native=window.ReaderFiles,stage=$('stage'),sheet=$('sheet')
 const el=(p,tag,s)=>{let a=document.createElement(tag);p.append(a);if(s!=null)a.textContent=s;return a}
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch{return d}}
-const sliderDefaults={frameX:50,frameY:50,cueSide:"bottom",cueY:50,danSide:"auto",theme:'dark',language:'both',blurRadius:30,softRadius:9,blurOpacity:68,softOpacity:78,captions:true,clarity:88,shade:0,styled:true,onPicture:false,look:'plain',cols:0,list:false,az:true,tablet:true,pin:false,rate:1,hold:2,skip:10,loop:false,show:true,size:22,area:60,opacity:85,duration:7,limit:40,offset:0,top:true,bottom:true,scroll:true,colors:true,words:'',fuzzy:true,delay:0,font:22}
+const sliderDefaults={zoomEnabled:true,panEnabled:true,frameX:50,frameY:50,cueSide:"bottom",cueY:50,danSide:"auto",theme:'dark',language:'both',blurRadius:30,softRadius:9,blurOpacity:68,softOpacity:78,captions:true,clarity:88,shade:0,styled:true,onPicture:false,look:'plain',cols:0,list:false,az:true,tablet:true,pin:false,rate:1,hold:2,skip:10,loop:false,show:true,size:22,area:60,opacity:85,duration:7,limit:40,offset:0,top:true,bottom:true,scroll:true,colors:true,words:'',fuzzy:true,delay:0,font:22}
 const opt=Object.assign({},sliderDefaults,load('settings',{}))
 opt.scanStart??=true
 opt.blackBand??=!opt.onPicture
@@ -881,8 +881,12 @@ adjust('speed','rate',[1,1.25,1.5,1.75,2,3])
 adjust('skip','skip',skips)
 $('more').onclick=mainControls
 function expandSection(title,build){
- const section=el(sheet,'details');section.className='inlineSection';section.open=true
+ const section=el(sheet,'details');section.className='inlineSection'
+ const key='section:'+title
+ section.open=load(key,true)
+ const remember=open=>{try{localStorage.setItem(key,JSON.stringify(open))}catch{}}
  el(section,'summary',title)
+ section.ontoggle=()=>remember(section.open)
  const body=el(section,'div')
  build(body)
  return section
@@ -905,8 +909,10 @@ function backgroundOptions(host,id,key,symbol,update){
  }
 }
 function mainControls(){
- panel('主控设置');deviceModeControl();rotationControl();extraControls()
- setting('loop','单片循环')
+ panel('主控设置');deviceModeControl();extraControls()
+ const pin=setting('pin','悬浮控件常驻')
+ pin.addEventListener('change',()=>{syncPin();wake()})
+ switchGrid(pin,setting('loop','单片循环'))
  const subtitlesSection= expandSection('主控背景',host=>backgroundOptions(host,'dockStyles','dockBackground','▶︎',()=>{layoutVideo();window.refreshDock()}))
  expandSection('界面设置',appearancePanel)
 
@@ -1055,7 +1061,7 @@ function commitLight(){
  if(!VideoLan.canWriteLight()&&!opt.lightAsked){
   opt.lightAsked=true;save()
   panel('同步设备亮度')
-  el(sheet,'p','允许映屿修改系统设置后，滑动亮度会同步到设备。暂不授权时只调节播放窗口。')
+  el(sheet,'p','允许黑边可调播放器修改系统设置后，滑动亮度会同步到设备。暂不授权时只调节播放窗口。')
   action('前往授权',()=>VideoLan.allowLight())
   action('暂不授权',()=>{})
  }else notice('仅调节当前窗口亮度')

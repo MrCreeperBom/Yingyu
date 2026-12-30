@@ -194,7 +194,7 @@ function startPair(code){
 $('lanSync').onclick=()=>window.lanPanel()
 window.lanPanel=()=>{
  panel('局域网同步')
- el(sheet,'p','两台设备连接同一局域网并打开映屿。首次配对后自动同步播放进度、已阅状态、全局和本集弹幕屏蔽词及模糊匹配设置。不会发送视频文件。')
+ el(sheet,'p','两台设备连接同一局域网并打开黑边可调播放器。首次配对后自动同步播放进度、已阅状态、全局和本集弹幕屏蔽词及模糊匹配设置。不会发送视频文件。')
  const box=el(sheet,'div');box.className='lanBox'
  const output=el(box,'div')
  const field=el(box,'input');field.type='text';field.placeholder='输入另一台设备的配对码';field.maxLength=32

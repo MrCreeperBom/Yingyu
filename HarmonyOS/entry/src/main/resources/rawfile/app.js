@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id),v=$('film'),native=window.Harmony,stage=$('stage'),sheet=$('sheet')
 const el=(p,tag,s)=>{let a=document.createElement(tag);p.append(a);if(s!=null)a.textContent=s;return a}
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch{return d}}
-const defaults={frameX:50,frameY:50,cueY:50,cueSide:'bottom',danSide:'auto',danBelow:false,lift:0,theme:'dark',language:'both',blurRadius:30,softRadius:9,blurOpacity:68,softOpacity:78,captions:true,clarity:88,shade:0,styled:true,onPicture:false,look:'plain',cols:0,list:false,az:true,tablet:true,pin:false,rate:1,hold:2,skip:10,loop:false,show:true,size:22,area:60,opacity:85,duration:7,limit:40,offset:0,top:true,bottom:true,scroll:true,colors:true,words:[],fuzzy:true,delay:0,font:22}
+const defaults={zoomEnabled:true,panEnabled:true,frameX:50,frameY:50,cueY:50,cueSide:'bottom',danSide:'auto',danBelow:false,lift:0,theme:'dark',language:'both',blurRadius:30,softRadius:9,blurOpacity:68,softOpacity:78,captions:true,clarity:88,shade:0,styled:true,onPicture:false,look:'plain',cols:0,list:false,az:true,tablet:true,pin:false,rate:1,hold:2,skip:10,loop:false,show:true,size:22,area:60,opacity:85,duration:7,limit:40,offset:0,top:true,bottom:true,scroll:true,colors:true,words:[],fuzzy:true,delay:0,font:22}
 const opt=Object.assign({},defaults,load('settings',{}))
 if(!opt.adaptiveDefaults){
  if(opt.cols===3)opt.cols=0
@@ -853,13 +853,17 @@ adjust('speed','rate',[1,1.25,1.5,1.75,2,3])
 adjust('skip','skip',skips)
 $('more').onclick=mainControls
 function expandSection(title,build){
- const section=el(sheet,'details');section.className='inlineSection';section.open=true
+ const section=el(sheet,'details');section.className='inlineSection'
+ const key='section:'+title
+ section.open=load(key,true)
+ const remember=open=>{try{localStorage.setItem(key,JSON.stringify(open))}catch{}}
  const summary=el(section,'summary',title)
  const body=el(section,'div')
  let motion
  summary.onclick=e=>{
   e.preventDefault()
-  const open=!section.open||motion?.closing
+  const open=!section.open||!!motion?.closing
+  remember(open)
   const height=section.open?body.getBoundingClientRect().height:0
   motion?.cancel()
   section.open=true
@@ -886,8 +890,10 @@ function backgroundOptions(host,id,key,symbol,update){
  }
 }
 function mainControls(){
- panel('主控设置');deviceModeControl();rotationControl();extraControls()
- setting('loop','单片循环')
+ panel('主控设置');deviceModeControl();extraControls()
+ const pin=setting('pin','悬浮控件常驻')
+ pin.addEventListener('change',()=>{syncPin();wake()})
+ switchGrid(pin,setting('loop','单片循环'))
  const subGroup=expandSection('主控背景',host=>{
   backgroundOptions(host,'dockStyles','dockBackground','▶︎',()=>{
    layoutVideo()

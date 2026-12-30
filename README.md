@@ -1,16 +1,18 @@
 <div align="center">
-<img src="Android/reader.png" width="88" alt="映屿图标">
+<img src="Android/reader.png" width="112" alt="黑边可调播放器图标">
 
-# 映屿视频 · Yingyu
+# 黑边可调播放器
 
 **黑边留在哪一边，由你决定。**
 
 适用于 Android 和原生 HarmonyOS 的手机与平板播放器
 
-[下载映屿](https://github.com/MrCreeperBom/Yingyu/releases/latest)　·　[安装说明](#安装)　·　[构建指南](BUILD.md)　·　[反馈问题](https://github.com/MrCreeperBom/Yingyu/issues)
+[下载黑边可调播放器](https://github.com/MrCreeperBom/Yingyu/releases/latest)　·　[安装说明](#安装)　·　[构建指南](BUILD.md)　·　[反馈问题](https://github.com/MrCreeperBom/Yingyu/issues)
 </div>
 
 ## 调整黑边，给画面腾出舒服的位置
+
+双指缩放，三指拖动画面。缩小后也能移动，方便把黑边留给握持手机的手、字幕或弹幕。缩放到 90%～110% 时自动回到原始比例。两种手势都可以在「画面设置」中单独关闭。
 
 **平板上，把黑边留在下面。** 拖动画面位置滑条，把宽银幕视频贴到顶部。上下两条黑边合在一起，播放控件就有了自己的位置。
 
@@ -42,7 +44,7 @@
 
 识别到片头和片尾章节后，进度条会标出分界点。自动跳过 OP 和 ED 可以分别开关。
 
-映屿支持 ASS 特效字幕，可按字幕脚本显示字体、颜色和定位。下面是《穹顶下的魔女》ED 在鸿蒙平板上的实机截图，日文在上、中文在下，保留了片尾的手写字形。
+黑边可调播放器支持 ASS 特效字幕，可按字幕脚本显示字体、颜色和定位。下面是《穹顶下的魔女》ED 在鸿蒙平板上的实机截图，日文在上、中文在下，保留了片尾的手写字形。
 
 ![穹顶下的魔女 ED 实机截图，上下两行蓝色特效字幕](docs/images/witch.jpeg)
 
@@ -58,7 +60,7 @@
 
 手机上全屏浏览，平板上从侧边展开视频架。当前视频带有高亮和进度，长按后可滑动多选，批量收藏、隐藏或标记已阅。
 
-**自动检测新增视频**　授权指定文件夹并开启自动检索后，启动或返回应用时会检查该目录。以后把新一集放进去，再打开映屿就能看到。
+**自动检测新增视频**　授权指定文件夹并开启自动检索后，启动或返回应用时会检查该目录。以后把新一集放进去，再打开黑边可调播放器就能看到。
 
 <p align="center"><img src="docs/images/phone.jpg" width="23%" alt="手机全屏视频架">　<img src="docs/images/library.jpg" width="73%" alt="平板视频架侧栏和当前播放标记"></p>
 
@@ -74,7 +76,7 @@
 
 ![鸿蒙主控设置中的 SDR 转 HDR、自动跳过片头和自动跳过片尾开关](docs/images/hdr.jpg)
 
-<sub>除 ED 实机截图外，配图使用映屿的手机和平板界面预览、生成的湖景和示例片库。普通截图仅展示 HDR 开关位置。不同平台和版本的功能可能有所差异。</sub>
+<sub>除 ED 实机截图外，配图使用黑边可调播放器的手机和平板界面预览、生成的湖景和示例片库。普通截图仅展示 HDR 开关位置。不同平台和版本的功能可能有所差异。</sub>
 
 
 
@@ -82,15 +84,15 @@
 
 | 设备 | 下载文件 | 安装方式 |
 | --- | --- | --- |
-| Android 8.0 及以上 | [Android 2.19 APK](https://github.com/MrCreeperBom/Yingyu/releases/download/v2.19-h1.3.39/Yingyu-Android-2.19.apk) | 下载后用系统安装程序打开，按系统提示确认 |
-| 原生鸿蒙手机、平板 | [HarmonyOS 1.3.39 未签名 HAP](https://github.com/MrCreeperBom/Yingyu/releases/download/v2.19-h1.3.39/Yingyu-HarmonyOS-1.3.39-unsigned.hap) | 适合有自签环境的开发者。普通用户请等待华为公测链接 |
+| Android 8.0 及以上 | [Android 2.22 APK](https://github.com/MrCreeperBom/Yingyu/releases/download/v2.22-h1.3.43/Yingyu-Android-2.22.apk) | 下载后用系统安装程序打开，按系统提示确认 |
+| 原生鸿蒙手机、平板 | [HarmonyOS 1.3.43 未签名 HAP](https://github.com/MrCreeperBom/Yingyu/releases/download/v2.22-h1.3.43/Yingyu-HarmonyOS-1.3.43-unsigned.hap) | 适合有自签环境的开发者。普通用户请等待华为公测链接 |
 
 鸿蒙最低 API 13，当前构建仅含 ARM64。未签名 HAP 不能直接点开安装。没有自签环境时，可用 DevEco Studio 打开源码运行，详见[鸿蒙安装步骤](BUILD.md#harmonyos)。请勿向陌生网站提交签名私钥或账号密码。
 
 ## 基本操作
 
 - 双击中间播放或暂停，双击两侧快进快退。长按画面临时加速。
-- 左侧竖滑调亮度，右侧竖滑调音量。双指缩放和移动画面。
+- 左侧竖滑调亮度，右侧竖滑调音量。双指缩放，三指移动画面。
 - 点字幕按钮切换字幕轨道，支持 SRT、VTT、ASS 和 SSA。
 
 [隐私与权限](PRIVACY.md) · [鸿蒙公测版隐私说明](HARMONY_PRIVACY.md) · [第三方组件](THIRD_PARTY.md)
