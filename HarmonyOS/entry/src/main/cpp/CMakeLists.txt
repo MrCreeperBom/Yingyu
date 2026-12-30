@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.5)
+project(yingyu)
+add_library(dv SHARED dv.cpp)
+target_compile_features(dv PRIVATE cxx_std_17)
+target_link_libraries(dv PUBLIC libace_napi.z.so libnative_window.so libnative_image.so libEGL.so libGLESv3.so libhilog_ndk.z.so)

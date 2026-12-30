@@ -1,0 +1,40 @@
+# Reapply immersive mode on initial focus and after a picker or system overlay.
+Window='Landroid/view/Window;'
+View='Landroid/view/View;'
+ParamsType='Landroid/view/WindowManager$LayoutParams;'
+Insets='Landroid/view/WindowInsetsController;'
+start(A,'onWindowFocusChanged',V,[Z],8)
+call('b',[6,7],Act,'onWindowFocusChanged',V,Z)
+branch(0x738,'end')
+label('try')
+call('v',[6],Act,'getWindow',Window,out=0)
+call('v',[0],Window,'getDecorView',View,out=3)
+const(2,0x1706) # IMMERSIVE_STICKY | LAYOUT_STABLE | LAYOUT_HIDE_NAVIGATION | LAYOUT_FULLSCREEN | HIDE_NAVIGATION | FULLSCREEN
+call('v',[3,2],View,'setSystemUiVisibility',V,N)
+const(2,0)
+call('v',[0,2],Window,'setNavigationBarColor',V,N)
+call('v',[0,2],Window,'setStatusBarColor',V,N)
+emit(0x160,ref('f',field('Landroid/os/Build$VERSION;','SDK_INT',N)))
+const(2,28);branch(0x2134,'end')
+call('v',[0],Window,'getAttributes',ParamsType,out=3)
+const(2,30);branch(0x2135,'allEdges')
+const(2,1);branch(0x29,'cutout')
+label('allEdges');const(2,3)
+label('cutout')
+if batch_io:
+ emit(0x3452,ref('f',field(ParamsType,'layoutInDisplayCutoutMode',N)))
+ branch(0x4233,'applyCutout');branch(0x29,'contrast')
+ label('applyCutout')
+emit(0x3259,ref('f',field(ParamsType,'layoutInDisplayCutoutMode',N)))
+call('v',[0,3],Window,'setAttributes',V,ParamsType)
+label('contrast');const(2,29);branch(0x2134,'end')
+const(2,0);call('v',[0,2],Window,'setNavigationBarContrastEnforced',V,Z)
+const(2,30);branch(0x2134,'end')
+const(2,0);call('v',[0,2],Window,'setDecorFitsSystemWindows',V,Z)
+call('v',[0],Window,'getInsetsController',Insets,out=3)
+branch(0x338,'end')
+const(2,2);call('i',[3,2],Insets,'setSystemBarsBehavior',V,N)
+call('s',[],'Landroid/view/WindowInsets$Type;','systemBars',N,out=2)
+call('i',[3,2],Insets,'hide',V,N)
+label('end');emit(14)
+label('catch');emit(13,14)

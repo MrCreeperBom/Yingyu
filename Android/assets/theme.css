@@ -1,0 +1,63 @@
+body[data-theme]{--surface:34,35,43;--ink:#f7f7fc;--muted:#bbbbc9;--tint:#93baff;--chip:#ffffff12;--rule:#ffffff16;--blue:#92baff;--glassTint:0,0,0}
+body[data-theme=light]{--surface:246,247,252;--ink:#1b1c24;--muted:#555769;--tint:#175ccf;--chip:#2427450c;--rule:#24274518;--glassTint:255,255,255}
+body[data-theme][data-look] :is(#home,#sheet,#stage.dockFrame #dock){
+ color:var(--ink);--blue:var(--tint);accent-color:var(--tint);background:rgb(var(--surface));text-shadow:none;border-color:var(--rule)
+}
+body[data-theme=light] :is(#home,#sheet){color-scheme:light}
+body[data-theme]:is([data-look=blur],[data-look=soft]) :is(#home,#sheet){
+ background:rgba(var(--surface),var(--opacity));backdrop-filter:blur(var(--radius)) saturate(125%)
+}
+body[data-theme][data-look=glass] :is(#home,#sheet){
+ background:rgba(var(--glassTint),calc(.25 + var(--shade)*.75));text-shadow:0 1px 4px rgba(var(--surface),.95);border-color:#ffffff50
+}
+body[data-theme] :is(#home,#sheet) :is(button,input:not([type]),input[type=search],textarea,.themeSwitch){color:inherit;background:var(--chip)}
+body[data-theme] :is(#home,#sheet) :is(p,small,#count){color:var(--muted)}
+body[data-theme] #grid summary,body[data-theme] #sheet .close{color:var(--tint)}
+body[data-theme] :is(#home,#sheet) button.chosen,#sheet input[type=checkbox]:checked,#grid .poster i{background:#326deb;color:white}
+#home #grid .current{background:#598aff22}
+body[data-theme] #sheet label,body[data-theme] #sheet>button,body[data-theme] #sheet .inlineSection>div>button{
+ border-bottom:1px solid var(--rule);background:none;border-radius:0;padding:12px 6px;font-size:15px
+}
+body[data-theme] #sheet>button,body[data-theme] #sheet .inlineSection>div>button{display:block;text-align:left;width:100%;color:var(--tint)}
+#sheet .inlineSection{border-bottom:1px solid var(--rule)}
+.inlineSection summary{padding:15px 6px;list-style:none;font-size:16px;font-weight:600;cursor:pointer}
+.inlineSection summary::-webkit-details-marker{display:none}
+.inlineSection summary:after{content:'›';float:right;color:var(--muted);font-size:22px;line-height:20px;transition:transform .2s}
+.inlineSection[open] summary:after{transform:rotate(90deg)}
+.inlineSection>div{padding:0 4px 10px}
+#sheet .themeSwitch{display:flex;padding:3px;border-radius:13px;margin:4px 0 14px}
+body[data-theme] #sheet .themeSwitch button{flex:1;background:none;padding:8px 0;font-size:14px;border-radius:10px}
+body[data-theme] #sheet .themeSwitch button.active,body[data-theme] #sheet #styles button.active{background:#326deb;color:white;outline:0;box-shadow:none}
+#sheet #styles span{background:radial-gradient(circle at 28% 70%,#ffbe82 0 21%,transparent 23%),linear-gradient(135deg,#5c66cd,#93b9fc 60%,#ad7ad9)}
+#sheet #styles button:first-child span:before{background:#292a38}
+#sheet #styles button:nth-child(2) span:before{background:#25265942}
+#sheet #styles button:nth-child(3) span:before{background:#fffc}
+#sheet label input[type=range]{min-width:0;max-width:43%}
+body[data-theme] #stage.dockFrame #dock #buttons button:not(.active),body[data-theme] #stage.dockFrame #dock small{color:var(--ink)}
+#stage.normal #buttons :is(#speed,#skip){background:var(--chip)}
+@media(min-width:880px) and (min-height:520px){
+ #stage #dock{grid-template-columns:repeat(4,42px) minmax(0,1fr) 64px 52px 64px 42px}
+ #buttons #dm{grid-area:1/4}
+ #stage #dock>.line:first-child{grid-area:1/5}
+ #buttons #speed{grid-area:1/6}
+ #buttons #play{grid-area:1/7}
+ #buttons #skip{grid-area:1/8}
+}
+@media(max-width:879px),(max-height:519px){
+ #buttons{grid-template-columns:repeat(4,1fr) 1.16fr 1.44fr 1.48fr 1.08fr}
+ #buttons #dm{grid-column:4}
+ #buttons #play{grid-area:1/5}
+ #buttons #speed{grid-area:1/6}
+ #buttons #skip{grid-area:1/7}
+ #buttons #more{grid-column:8}
+}
+
+body[data-theme=light] #stage.normal #seek::-webkit-slider-runnable-track{background:linear-gradient(to right,#30313a var(--played,0%),#17182140 var(--played,0%))}
+body[data-theme=light] #stage.normal #seek::-webkit-slider-thumb{background:#30313a}
+body[data-theme=light][data-look=glass] :is(#home,#sheet){background:rgba(255,255,255,calc(.53 + var(--shade)*.47))}
+
+body[data-theme][data-look] #shade,body[data-theme] #veil{background:transparent;backdrop-filter:none}
+@media(min-width:700px){
+ #sheet{animation:sheetIn .26s cubic-bezier(.2,.85,.25,1)}
+ @keyframes sheetIn{from{opacity:0;transform:translateY(14px) scale(.955)}}
+}

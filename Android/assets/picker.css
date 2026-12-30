@@ -1,0 +1,8 @@
+:root{--ease:cubic-bezier(.2,.8,.2,1)}
+.ratePicker{position:fixed;display:flex;flex-direction:column-reverse;width:82px;z-index:999;padding:5px;border-radius:23px;pointer-events:none;background:linear-gradient(145deg,#393840f5,#19191fed);box-shadow:0 12px 36px #0005,inset 0 0 0 1px #ffffff30,inset 0 1px 0 #ffffff30;backdrop-filter:blur(20px) saturate(155%);-webkit-backdrop-filter:blur(20px) saturate(155%);animation:rateShow .21s var(--ease);transform-origin:90% 80%}
+.ratePicker[hidden]{display:none}
+.ratePicker:before{content:'';position:absolute;top:5px;left:5px;right:5px;height:var(--step);transform:translate3d(0,var(--shift),0);transition:transform .17s cubic-bezier(.2,.88,.24,1.12);border-radius:18px;background:linear-gradient(145deg,#ffbbc6,#ff849d);box-shadow:0 2px 9px #ff698635,inset 0 1px 0 #ffffff5e}
+.ratePicker>div{position:relative;line-height:var(--step);text-align:center;color:#dddde5;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;transition:color .1s,transform .18s var(--ease)}
+.ratePicker .chosen{color:#341322;transform:scale(1.08)}
+@keyframes rateShow{from{opacity:0;transform:scale(.86) translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.ratePicker:before{transition:none}}

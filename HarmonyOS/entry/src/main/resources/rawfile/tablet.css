@@ -1,0 +1,43 @@
+#home{width:clamp(min(320px,95vw),var(--sidebar,50vw),calc(100vw - 16px));inset:0 auto 0 0;background:radial-gradient(ellipse at 85% 0%,#30504980,transparent 45%),#111916f7;color:#e6f2ec;--blue:#a5e2c1;border-radius:32px;padding: max(32px,env(safe-area-inset-top)) 20px 30px}
+.srow,#tabs{display:flex;gap:7px;align-items:center}
+#home button,.srow button{color:inherit;border-radius:18px;background:#ffffff12;font-size:14px;padding:9px 12px;white-space:nowrap}
+#home button.chosen,.srow button.chosen{background:#a5e2c1;color:#123628}
+.srow button{flex:1}
+#home header button{width:auto}
+#home .srow{margin:10px 0}
+#search{flex:1;width:0;font-size:14px}
+#home #tabs{overflow:auto;background:none;scrollbar-width:none;padding:5px 0 10px;margin:7px 0}
+#tabs button{flex:none;display:flex;align-items:center;max-width:160px;gap:7px}
+#tabs button:has(.poster){padding:5px 10px 5px 5px;border-radius:15px}
+#tabs span{overflow:hidden;text-overflow:ellipsis}
+#tabs .poster{flex:none;width:58px;height:44px;border-radius:10px}
+#grid{display:block}
+#grid .tiles{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:15px 10px}
+#grid article{padding:5px;border-radius:12px}
+#grid .current{background:#a5e2c120}
+#grid .poster i{background:#a5e2c1}
+#grid b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:13px;line-height:1.4}
+#grid small,#count,#sources small{color:#a8bdb4}
+#grid h4,#sheet h4{margin:15px 0 10px;overflow-wrap:anywhere}
+#grid summary{padding:12px 3px;color:#a5e2c1;font-size:14px}
+#home .poster.pictured{background-size:cover;background-position:center}
+#sources small{overflow-wrap:anywhere;flex:1}
+#sheet:has(.srow){background:#1b2b26f7;color:#e6f2ec;width:min(92vw,375px);border-radius:26px;padding:20px}
+#thin{display:none;position:absolute;bottom:0;left:0;right:0;height:2px;background:#fafafaac;transform-origin:left center;pointer-events:none;z-index:2}
+.away #thin{display:block}
+#stage.away:after{position:absolute;content:'';inset:auto 0 0;height:2px;background:#ffffff30;pointer-events:none}
+@media(min-width:880px) and (min-height:520px){
+ #stage{--bar:66px}
+ #stage #dock{display:grid;width:100%;max-width:none;grid-template-columns:minmax(0,1fr) clamp(405px,42vw,585px);gap:20px;align-items:center;padding:0 22px 6px}
+ #dock>.line{min-width:0}
+ #buttons button,#buttons #speed,#buttons #skip{font-size:14px}
+ #buttons #play svg{width:31px}
+}
+@media(max-width:400px){#home{padding:24px 12px}#home button{padding:9px 7px;font-size:13px}}
+
+
+#still{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center top;background:#000}
+.normal #still{object-position:center}
+#home .srow button{flex:0 0 auto}
+#home #sort{margin-left:auto}
+#home #search{min-width:70px}

@@ -1,0 +1,47 @@
+#styles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:19px}
+#styles button{font-size:13px;min-width:0;padding:9px 0;border-radius:16px;display:grid;justify-items:center;gap:7px}
+#styles button.active{background:#9deac923;color:#baf6df;box-shadow:inset 0 0 0 1.5px #a7ebcf}
+#styles span{width:48px;height:34px;display:block;border-radius:10px;background:radial-gradient(circle at 28% 70%,#ffbe82 0 21%,transparent 23%),linear-gradient(135deg,#269382,#93b9fc 60%,#ad7ad9);position:relative;overflow:hidden}
+#styles span:before{content:'';position:absolute;inset:6px -2px -3px 10px;border-radius:10px;background:#263a36;border:1px solid #ffffff63}
+#styles button:nth-child(2) span:before{background:#19353742;backdrop-filter:blur(6px)}
+#styles button:nth-child(3) span:before{background:#e7fff250;backdrop-filter:blur(2px)}
+#styles button:nth-child(4) span:before{background:linear-gradient(135deg,#fff6,transparent 48%,#fff3);box-shadow:inset 1px 1px 3px #fffd,inset -2px -2px 4px #2234}
+body[data-look=blur]{--fill:linear-gradient(140deg,#233832ad,#0c1916b3);--frost:blur(30px) saturate(170%);--rim:#ffffff32}
+body[data-look=soft]{--fill:linear-gradient(145deg,#374842cf,#1b2926da);--frost:blur(9px) saturate(116%);--rim:#ffffff19}
+body[data-look=glass]{--fill:rgba(0,0,0,var(--shade));--frost:blur(var(--blur));--rim:#ffffff38}
+body:is([data-look=blur],[data-look=soft],[data-look=glass]) :is(#home,#sheet,#stage.dockFrame #dock){
+ background:var(--fill);backdrop-filter:var(--frost);border:1px solid var(--rim);color:#f4faf7
+}
+body[data-look=glass] :is(#home,#sheet,#stage.dockFrame #dock){
+ backdrop-filter:var(--lens,blur(0px)) blur(var(--blur));
+ box-shadow:inset 0 1px 1px #ffffff60,inset 0 -1px 1px #ffffff29,inset 1px 0 1px #ffffff20,0 6px 22px #0002;
+ color:#fff;text-shadow:0 1px 3px #000b
+}
+body[data-look=glass] #shade{backdrop-filter:none;background:#0003}
+body[data-look=glass] :is(#sheet,#home) :is(button,small,h4,summary,p){color:inherit;text-shadow:inherit}
+body[data-look=glass] #home button.chosen{background:#ffffff30}
+body[data-look=glass] #styles button{background:#ffffff0d}
+body[data-look=glass] #styles button.active{background:#ffffff29;outline:1px solid currentColor}
+body[data-look=glass] #sheet label{background:#10141830;border-radius:14px;margin-top:6px}
+#sheet output{font-variant-numeric:tabular-nums;min-width:48px;text-align:right}
+body[data-look] #stage:not(.dockFrame) #dock{background:none;border:0;box-shadow:none;backdrop-filter:none;border-radius:0}
+#buttons{grid-template-columns:1fr 1fr 1fr 1.3fr 1.16fr 1.3fr 1fr 1fr 1fr}
+#buttons #dm{grid-column:8}
+#buttons #more{grid-column:9}
+@media(min-width:880px) and (min-height:520px){
+ #stage #dock{grid-template-columns:repeat(3,42px) minmax(0,1fr) 64px 52px 64px 42px 42px;gap:clamp(4px,.75vw,14px);padding-inline:clamp(12px,1.6vw,30px)}
+ #buttons{display:contents}
+ #stage #dock>.line:first-child{grid-area:1/4;margin-inline:10px}
+ #buttons #exit{grid-area:1/1}
+ #buttons #lock{grid-area:1/2}
+ #buttons #pin{grid-area:1/3}
+ #buttons #speed{grid-area:1/5}
+ #buttons #play{grid-area:1/6}
+ #buttons #skip{grid-area:1/7}
+ #buttons #dm{grid-area:1/8}
+ #buttons #more{grid-area:1/9}
+}
+@media(max-width:879px),(max-height:519px){
+ #buttons{grid-template-columns:1fr 1fr 1fr 1.32fr 1.16fr 1.32fr 1fr 1fr 1fr}
+ #buttons #dm{grid-column:7/9}
+}

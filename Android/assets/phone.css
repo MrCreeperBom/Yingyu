@@ -1,0 +1,157 @@
+/* Only mounted on Android handsets. Keep the video and subtitle coordinate system intact. */
+body.phone #home header{gap:2px}
+body.phone #home header #search{font-size:12px;height:30px}
+body.phone #home header button{width:30px;flex-basis:30px;height:34px}
+body.phone #home header button svg{width:17px;height:17px}
+body.phone #home #tabs{margin:2px 0;padding:4px 0 6px}
+body.phone #home #tabs button{font-size:12px;max-width:130px;padding:5px 8px}
+body.phone #home #grid .tiles{gap:10px 8px}
+body.phone #home #grid article b{font-size:12px;line-height:1.3}
+body.phone #home #grid article small,body.phone #home #count{font-size:10px}
+body.phone #home #grid h4,body.phone #home #grid summary{font-size:12px;margin:9px 0}
+body.phone #sheet{width:min(92vw,360px);max-height:87dvh;padding:13px 15px 17px;border-radius:21px;font-size:13px}
+body.phone #sheet h3{font-size:17px;margin:4px 0}
+body.phone #sheet h4{font-size:13px;margin:10px 0 5px}
+body.phone #sheet :is(button,label,p,input,textarea){font-size:13px}
+body.phone[data-theme] #sheet :is(label,button:not(.close)){padding:8px 7px;min-height:36px;line-height:1.35}
+body.phone #sheet .close{width:30px;height:30px;font-size:18px}
+body.phone #stage #dock{padding:0 8px max(9px,env(safe-area-inset-bottom));border-radius:17px}
+body.phone #stage #dock #buttons button{height:36px;min-width:0;width:100%;font-size:11px}
+body.phone #stage #dock #buttons :is(#speed,#skip){height:28px;border-radius:14px}
+body.phone #stage #dock #buttons button svg{height:17px;width:17px}
+body.phone #stage #dock #buttons #play svg{height:23px;width:23px}
+body.phone #stage #dock #buttons #more{font-size:13px;letter-spacing:1px}
+body.phone #stage #dock .line:first-child{min-width:0;height:32px;gap:6px}
+body.phone #stage #dock :is(small,#deviceStatus){font-size:10px}
+body.phone #levelMeter{scale:.82;transform-origin:top}
+@media(orientation:landscape) and (min-width:630px){
+ body.phone #stage #dock{display:grid;align-items:center;width:100%;max-width:none;grid-template-columns:repeat(5,32px) minmax(0,1fr) 32px 45px 36px 45px 32px 34px;gap:2px;padding:3px max(18px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+ body.phone #stage #dock #buttons{display:contents}
+ body.phone #stage #dock>.line:first-child{grid-area:1/6}
+ body.phone #stage #dock #buttons #cc{grid-area:1/5}
+ body.phone #stage #dock #buttons #dm{grid-area:1/4}
+ body.phone #stage #dock #buttons #previous{grid-area:1/7}
+ body.phone #stage #dock #buttons #speed{grid-area:1/8}
+ body.phone #stage #dock #buttons #play{grid-area:1/9}
+ body.phone #stage #dock #buttons #skip{grid-area:1/10}
+ body.phone #stage #dock #buttons #next{grid-area:1/11}
+ body.phone #stage #dock #buttons #more{grid-area:1/12}
+}
+/* A page, not a scaled sidebar. Only the content regions scroll. */
+body.phone{--edgeL:max(14px,env(safe-area-inset-left));--edgeR:max(14px,env(safe-area-inset-right));--edgeT:max(10px,env(safe-area-inset-top));--edgeB:max(14px,env(safe-area-inset-bottom))}
+body.phone[data-theme][data-look] :is(#home,#sheet.fullSettings){
+ box-sizing:border-box;inset:0;width:100%;height:100%;max-width:none;max-height:none;min-height:0;
+ margin:0;padding:var(--edgeT) var(--edgeR) 0 var(--edgeL);border:none;border-radius:0;box-shadow:none;
+ background:rgba(var(--surface),.96);overflow:hidden
+}
+body.phone[data-look=plain] :is(#home,#sheet.fullSettings){background:rgb(var(--surface))}
+body.phone #home:not([hidden]):not(.selecting){
+ display:grid;grid-template-rows:auto auto auto auto minmax(0,1fr);grid-template-columns:minmax(0,1fr);
+ grid-template-areas:"tools" "sources" "tabs" "total" "cards"
+}
+body.phone #home header{grid-area:tools;height:46px;gap:3px;padding-bottom:4px}
+body.phone #home header #search{height:36px;border-radius:13px;font-size:14px;padding:0 11px}
+body.phone #home header button{width:35px;flex-basis:35px;height:36px;border-radius:12px}
+body.phone #home header button svg{width:19px;height:19px}
+body.phone #home #sources{grid-area:sources;max-height:22dvh;overflow:auto}
+body.phone #home #tabs{grid-area:tabs;min-width:0;min-height:0;gap:7px;overscroll-behavior:contain}
+body.phone #home #count{grid-area:total;display:block;padding:5px 3px 7px;font-size:12px;border-bottom:1px solid var(--rule)}
+body.phone #home #grid{grid-area:cards;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;padding:2px 3px var(--edgeB)}
+body.phone #home #grid h4{font-size:14px;margin:12px 0 8px}
+body.phone #home #grid article{padding:3px;backdrop-filter:none}
+body.phone #home #grid article b{font-size:13px;line-height:1.35;margin:6px 1px 3px}
+body.phone #home #grid article small{font-size:11px;margin:3px 1px}
+body.phone #home #tabs .poster{width:48px;height:34px;border-radius:8px}
+body.phone #home #tabs span:not(.hdrFlag){font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:left}
+body.phone #shade:has(.fullSettings){background:none;backdrop-filter:none}
+body.phone[data-theme] #sheet.fullSettings{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:var(--edgeB)}
+body.phone #sheet.fullSettings>.line:first-child{position:sticky;top:calc(-1 * var(--edgeT));z-index:3;padding:var(--edgeT) 0 7px;margin-top:calc(-1 * var(--edgeT));background:rgb(var(--surface));border-bottom:1px solid var(--rule)}
+body.phone #sheet.fullSettings h3{font-size:19px;letter-spacing:.2px}
+body.phone #sheet.fullSettings .close{display:grid;place-content:center;padding:0;width:36px;height:36px;border-radius:50%;font-size:22px}
+body.phone #sheet.fullSettings h4{font-size:13px;color:var(--muted);margin:14px 3px 7px}
+body.phone[data-theme] #sheet.fullSettings :is(label,button:not(.close)){font-size:14px;min-height:42px;padding:9px 6px;overflow-wrap:anywhere}
+body.phone #sheet.fullSettings .srow button{min-width:0;white-space:normal}
+body.phone #sheet.fullSettings .preferences>section>button{display:block;width:100%;text-align:left;color:var(--tint);border-radius:13px;margin:6px 0;padding-left:12px}
+body.phone #sheet.fullSettings .preferences>section{min-width:0}
+body.phone #sheet.fullSettings .themeSwitch{margin-bottom:6px}
+body.phone #sheet.fullSettings label input[type=checkbox]{flex-shrink:0}
+body.phone #sheet.fullSettings label input[type=range]{touch-action:pan-y}
+body.phone #sheet.fullSettings .inlineSection summary{padding:13px 6px;font-size:15px}
+@media(orientation:landscape) and (min-width:560px){
+ body.phone{--edgeL:max(34px,env(safe-area-inset-left));--edgeR:max(28px,env(safe-area-inset-right));--edgeT:5px}
+ body.phone #home:not([hidden]):not(.selecting){grid-template-columns:clamp(140px,23vw,210px) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"tools tools" "total sources" "tabs cards";column-gap:15px}
+ body.phone #home header{border-bottom:1px solid var(--rule);gap:7px}
+ body.phone #home #tabs{flex-direction:column;align-items:stretch;overflow:auto;padding:4px 8px var(--edgeB) 0;border-right:1px solid var(--rule)}
+ body.phone #home #tabs button{max-width:none;width:100%;min-height:38px;border-radius:12px}
+ body.phone #home #grid .tiles{grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+ body.phone #home #grid{grid-row:2/4}
+ body.phone #home:has(#sources:not(:empty)) #grid{grid-row:3}
+ body.phone[data-theme][data-look] #sheet.fullSettings:has(.preferences){display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}
+ body.phone #sheet.fullSettings>.line:first-child{flex:none}
+ body.phone #sheet .preferences{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:0;flex:1;gap:18px}
+ body.phone #sheet .preferences>section{overflow:auto;overscroll-behavior:contain;padding:4px 3px var(--edgeB);scrollbar-width:none}
+ body.phone #sheet .preferences>section+section{border-left:1px solid var(--rule);padding-left:18px}
+ body.phone #sheet.fullSettings .preferences .themeSwitch button{min-height:36px}
+}
+
+#home #grid .tiles.autoCols{grid-template-columns:repeat(auto-fill,minmax(min(100%,118px),1fr))}
+body.phone #home #grid .tiles.autoCols{grid-template-columns:repeat(auto-fill,minmax(min(100%,104px),1fr))}
+@media(orientation:landscape){
+ body.phone #home #grid .tiles.autoCols{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+#sheet select{font:inherit;background:var(--chip);color:var(--tint);border:0;border-radius:12px;padding:7px 12px;min-width:90px}
+
+body:not(.phone) #home #grid .tiles.autoCols{grid-template-columns:repeat(auto-fill,minmax(min(100%,112px),1fr));gap:14px 10px}
+body:not(.phone) #home #grid article b{font-size:13px;line-height:1.4}
+body:not(.phone) #home #tabs .poster{width:64px;height:41px}
+body:not(.phone) #home #grid article{min-width:0;overflow-wrap:anywhere}
+body:not(.phone)[data-theme] #sheet .themeSwitch button{min-width:0}
+@media(min-width:750px){
+ body:not(.phone)[data-theme] #sheet{width:min(480px,84vw);max-height:84dvh}
+ body:not(.phone) #home header button{width:36px;height:36px;flex-basis:36px}
+ body:not(.phone) #home header{height:44px}
+}
+
+#sheet .switchGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+body[data-theme] #sheet .switchGrid label{min-width:0;gap:4px;padding:9px 3px;font-size:14px}
+#sheet .switchGrid input{flex:none}
+#sheet .placement{display:flex;align-items:center;justify-content:space-between;padding:10px 0 6px}
+body #sheet .placement h4{margin:0 4px}
+body[data-theme] #sheet .placement button,body.phone[data-theme] #sheet.fullSettings .placement button{color:var(--tint);font-size:13px;padding:6px 11px;min-height:32px;border-radius:12px}
+@media(max-width:340px){body.phone[data-theme] #sheet .switchGrid label{font-size:12px}}
+@media(orientation:landscape) and (max-width:660px){body.phone #sheet .switchGrid{grid-template-columns:1fr;gap:0}}
+#sheet .shelfPane{min-width:0}
+#sheet .shelfPane h4{margin:16px 6px 8px;font-size:13px;color:var(--muted);font-weight:500}
+#sheet .shelfBox{background:var(--chip);border:1px solid var(--rule);border-radius:19px;padding:10px}
+#sheet .shelfChoice{display:flex;align-items:center;gap:2px;background:#0002;padding:3px;border-radius:13px}
+body[data-theme=light] #sheet .shelfChoice{background:#22273c12}
+body[data-theme] #sheet .shelfPane .shelfChoice button{flex:1;min-width:0;min-height:36px;font-size:14px;padding:0;border:0;border-radius:10px;background:none;color:var(--muted);font-weight:550;transition:background .16s,color .16s}
+body[data-theme] #sheet .shelfPane .shelfChoice button[aria-pressed=true]{background:#326deb;color:white;box-shadow:0 2px 6px #00133726}
+body[data-theme] #sheet .shelfPane .cols button:first-child{flex:1.55;font-size:13px}
+#sheet .shelfCaption{display:flex;align-items:center;justify-content:space-between;margin:0 4px 9px;font-size:14px}
+#sheet .shelfCaption small{font-size:12px;color:var(--tint)}
+#sheet .shelfDemo{height:86px;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:5px;padding:0 3px;margin:16px 0}
+#sheet .shelfDemo i{border-radius:6px;background:linear-gradient(125deg,#86bfff99,#527cdd88)}
+#sheet .shelfDemo i:nth-child(3n+2){background:linear-gradient(125deg,#b8b4fbad,#837ddf80)}
+#sheet .shelfDemo i:nth-child(3n){background:linear-gradient(125deg,#91d6eeaa,#679bd785)}
+#sheet .shelfDemo.demoList i{width:42px;position:relative}
+#sheet .shelfDemo.demoList i:after{content:'';position:absolute;left:52px;top:5px;border-radius:3px;height:5px;width:110px;background:var(--muted);opacity:.5;box-shadow:0 10px var(--rule)}
+body[data-theme] #sheet .shelfBox label{min-height:45px;padding:6px 4px 10px;font-size:14px}
+body[data-theme] #sheet .shelfPane button.shelfManage{display:flex;justify-content:space-between;align-items:center;background:none;color:var(--tint);width:100%;border:none;border-radius:0;font-size:14px;padding:10px 4px 3px}
+#sheet .shelfManage:after{content:'›';color:var(--muted);font-size:20px}
+#sheet .shelfPane p{font-size:12px;line-height:1.6;margin:10px 6px}
+@media(orientation:landscape) and (max-height:440px){
+ #sheet .shelfDemo{height:52px;margin:10px 0}
+ body.phone #sheet .shelfPane h4{margin:8px 4px 6px}
+}
+
+body[data-theme][data-look] #stage[data-dock=off] #dock{
+ background:none;border:none;box-shadow:none;backdrop-filter:none
+}
+body.phone #stage.dockFrame #dock{
+ width:calc(100% - 16px);bottom:max(8px,env(safe-area-inset-bottom));height:auto;
+ padding-block:4px;border-radius:20px
+}
+@media(orientation:landscape){
+ body.phone #stage.dockFrame #dock{padding-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right));border-radius:24px}
+}

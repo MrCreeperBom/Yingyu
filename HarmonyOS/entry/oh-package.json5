@@ -1,0 +1,6 @@
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "dependencies": {"libdv.so":"file:./src/main/cpp/types/libdv"},
+  "modelVersion": "6.0.0"
+}
